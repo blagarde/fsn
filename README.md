@@ -36,6 +36,7 @@ Physics-first exploration of fast-spectrum breeder reactors that deliver heat at
 - With turbine inlet capped at 1,500 °C, a helium Brayton cycle gives ~54% at any outlet above ~1,550 °C. Hotter outlets pay off only for direct industrial heat or better turbine materials.
 - Liquid aluminium dissolves every Al-facing wall material faster above ~1,500 °C; loop life is a dissolution-kinetics test, not a calculation. On thin walls the Al-side ceramic barrier's thermal stress caps the heat flux at ~4 MW/m².
 - The heuristic [compatibility screen](docs/data/compatibility-matrix.md) finds no metal that resists liquid U or Pu, and liquid Al attacks every metal: fuel- and Al-facing surfaces need ceramics, a frozen skull, or an immiscible partner. Ca, Mg, Na and Li are immiscible with U; Pb, Bi and Sn form compounds with it.
+- The [ceramic screen](docs/data/ceramic-compatibility.md) finds three practical ceramics that resist liquid U, Pu and Al at 2,000 K: **TiB2, ZrB2 (B-11) and TiC**. They are candidates for walls facing fuel and coolant at once. Nitrides other than AlN resist the fuel but not the Al; AlN resists Al but not the fuel.
 - Cooling a vessel hard enough to grow a frozen-fuel skull protects any wall from any fuel temperature, but the heat then leaves below the fuel's melting point: ≈850–1,000 °C for U–Pu, lower at higher heat flux.
 
 ## Getting started

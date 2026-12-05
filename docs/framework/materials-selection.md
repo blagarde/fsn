@@ -190,6 +190,21 @@ First results *(E4)*:
 - **No metal resists liquid U or Pu.** Ni, Fe, Ti and Re form compounds; W, Mo, Ta, Nb, V and Cr dissolve. The solubility estimate is crude for very refractory metals.
 - **U and Pu form compounds with Pb, Bi and Sn** (Materials Project: PuPb3, UBi2, USn3), **but are immiscible with Ca, Mg, Na and Li**. Ca and Mg are therefore the natural carriers or boiling caps in contact with liquid fuel, not Pb.
 
+### The ceramic compatibility matrix
+
+[`docs/data/ceramic-compatibility.md`](../data/ceramic-compatibility.md) screens 31 ceramics (oxides, nitrides, diborides, carbides, fluorides) against the same liquids. It uses two estimates:
+- **NIST-JANAF exchange at temperature** *(E3)*: does the liquid take the anion?
+- **Materials Project interfacial reaction energy** *(E4)*: the full phase diagram of the pair's elements, ternary compounds included, at 0 K.
+
+The hull is trusted when the reaction is driven by an intermetallic of the released metal, which the exchange check cannot see. ZrN in Al is the textbook case. Calibration tests in `tests/test_ceramics.py` require it to keep CaF2, Y2O3 and ThO2 against U, and TiB2 against Al, and to catch ZrN + Al, Al2O3 + Ca, SiO2 + Al and Al2O3 + U.
+
+First results *(E3–E4)*:
+- **Six ceramics resist liquid U, Pu and Al at 2,000 K and stay solid with margin: TiB2, ZrB2, TiC, ThO2, BeO, HfB2.** HfB2 carries Hf absorption, and BeO moderates. That leaves **TiB2, ZrB2 (both with B-11) and TiC** as candidates for a wall that faces both the fuel and the aluminium.
+- **Nitrides split:** ZrN, TiN and HfN resist U and Pu but are attacked by Al. AlN resists Al but loses its nitrogen to U and Pu, because UN is more stable.
+- **Al2O3, SiO2, Si3N4 and BN are attacked by U and Pu.** Y2O3 resists U but forms Y–Al–O compounds with Al at 0 K.
+- Thermodynamics is not kinetics. The diborides still dissolve slowly in Al above ~1,770–1,950 K, and their dissolution rate in liquid U–Pu is unknown.
+
+
 ## Guiding principle: search without enumerating, reject only on evidence
 
 **Adopted 2026-11-20 ([D-0006](../decisions/D-0006-materials-search-strategy.md)).** These seven rules govern how every step above is applied. Their purpose is to keep the search tractable while making the risk of discarding a good combination very low.

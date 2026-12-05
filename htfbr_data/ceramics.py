@@ -169,6 +169,13 @@ def screen(con: sqlite3.Connection, ceramics: list[str], liquids: list[str], tem
     return n
 
 
+# Handbook melting or decomposition temperatures, K (APPROX; shown with "~" where JANAF has no melting row).
+TMELT_APPROX = {"Y2O3": 2700, "ThO2": 3640, "CaO": 2890, "HfO2": 3030, "ZrO2": 2990, "MgO": 3100, "BeO": 2780,
+                "UO2": 3120, "Al2O3": 2345, "SiO2": 1996, "AlN": 3070, "ZrN": 3230, "TiN": 3220, "HfN": 3580,
+                "UN": 3120, "BN": 3240, "Si3N4": 2170, "TiB2": 3500, "ZrB2": 3520, "HfB2": 3650, "TiC": 3340,
+                "ZrC": 3690, "HfC": 4200, "NbC": 3880, "TaC": 4150, "WC": 3060, "SiC": 3000, "UC": 2780,
+                "CaF2": 1691, "MgF2": 1536, "LiF": 1121}
+
 SYMBOL = {"resists": "●", "marginal": "○", "reacts": "✗", "conflict": "?", "unknown": "·"}
 
 
@@ -195,17 +202,48 @@ def page(con: sqlite3.Connection, cfg: dict) -> str | None:
          "from the full phase diagram of the pair's elements, ternary compounds included. Reacts below −0.06 eV/atom, "
          "resists above −0.02.", "",
          "The JANAF verdict is used where it exists. **Legend:** ● resists · ○ marginal · ✗ reacts · ? the two methods disagree · "
-         "· no data. Borides assume B-11-enriched boron (natural boron is a neutron poison).", ""]
+         "· no data. Borides assume B-11-enriched boron (natural boron is a neutron poison). Melting points: JANAF *(db)*, or "
+         "handbook values marked ~ *(approx.)*, some of them decomposition temperatures (nitrides, SiC). Metal absorption: "
+         "natural-element non-fission absorption, U-235 fission-spectrum average *(db)*.", ""]
+    from . import thermo
+    from .chem import Z_OF, parse_formula
+
+    def tmelt(c):
+        try:
+            t, how = thermo.melting_point_K(con, c)
+        except Exception:  # noqa: BLE001
+            return "—"
+        if t:
+            return f"{t:.0f}"
+        return f"~{TMELT_APPROX[c]}" if c in TMELT_APPROX else "—"
+
+    def absorb(c):
+        out = []
+        for el in parse_formula(c):
+            if el in ANIONS or el == "B":
+                continue
+            r = con.execute("SELECT value_b FROM v_xs_natural WHERE z=? AND mt=101 AND weighting_id='watt_u235'", (Z_OF[el],)).fetchone()
+            if r:
+                out.append(f"{el} {1e3 * r[0]:.0f}")
+        return ", ".join(out) or "—"
     for T in cfg["temperatures_K"]:
         L += [f"## At {T:.0f} K ({T - 273.15:.0f} °C)", "",
-              "| Ceramic ↓ / liquid → | " + " | ".join(liqs) + " |", "| --- | " + " | ".join("---" for _ in liqs) + " |"]
+              "| Ceramic ↓ / liquid → | Melts (K) | Metal absorption (mb) | " + " | ".join(liqs) + " |",
+              "| --- | --- | --- | " + " | ".join("---" for _ in liqs) + " |"]
         for c in cers:
             cells = []
             for l in liqs:
                 r = data.get((c, l, T))
                 cells.append("—" if r is None else SYMBOL[r["verdict"]])
-            L.append(f"| {c} | " + " | ".join(cells) + " |")
+            L.append(f"| {c} | {tmelt(c)} | {absorb(c)} | " + " | ".join(cells) + " |")
         L.append("")
+    # ceramics that survive both the fuel and the coolant
+    Tm = cfg["temperatures_K"][-1]
+    both = [c for c in cers if all(data.get((c, l, Tm), {}).get("verdict") == "resists" for l in ("U", "Pu", "Al"))]
+    solid = [c for c in both if TMELT_APPROX.get(c, 0) > Tm + 300]
+    L += [f"**Resist liquid U, Pu and Al at {Tm:.0f} K:** " + (", ".join(both) or "none") + ". Of these, solid with "
+          f"≥ 300 K margin at {Tm:.0f} K: **" + (", ".join(solid) or "none") + "**. Then check neutron absorption "
+          "(Hf is a strong absorber; Be and C moderate) and kinetics.", ""]
     T0 = cfg["temperatures_K"][-1]
     L += [f"## Details at {T0:.0f} K: ceramics in contact with the fuel and the coolant", "",
           "| Ceramic | Liquid | Verdict | JANAF ΔG (kJ/mol anion) | MP reaction energy (eV/atom) | MP products | Evidence |",
