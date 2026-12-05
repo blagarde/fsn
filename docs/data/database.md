@@ -80,3 +80,9 @@ tests/       unit tests with small real fixtures
 - JANAF lacks U, Th, Y and Sn species and HfO2. SGTE now supplies their element melting points; compound formation energies still need Konings 2014 or NEA-TDB (registered, manual).
 - CALPHAD files from software repositories are tier C until each is traced to its published assessment; open repositories have almost no actinide systems.
 - Vapour pressures are for the monomer only and only below the element's tabulated boiling point.
+
+## Compatibility screen (Miedema + Materials Project)
+
+- `htfbr-data miedema` fetches the pinned matminer 0.9.3 wheel (source `miedema_params`) and loads table `miedema_param`: de Boer parameters for 72 elements, including Th, U and Pu.
+- `htfbr-data mp [SYSTEM ...]` fetches Materials Project entries for chemical systems into `mp_entry` and `mp_system`. With no arguments it takes every solid–liquid and liquid–liquid pair in `config/targets.yaml` `compat`. The API key is a network secret that the session proxy injects; it is never stored in the repository. Responses are cached as artifacts.
+- `htfbr-data docs` regenerates [the compatibility matrix](compatibility-matrix.md). `analysis/materials-screen/validate_miedema.py` (nuc environment) compares Miedema with every assessed CALPHAD liquid.

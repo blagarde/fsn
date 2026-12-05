@@ -137,6 +137,59 @@ A verdict at E4–E5 cannot move a candidate past S6 on its own; it creates an o
 - **Nickel alloy in a fluoride salt** (R9, R6). Nickel, molybdenum and tungsten fluorides are much less stable than LiF, NaF or BeF2, so those metals are compatible. Chromium is not: Cr + 2UF4 → CrF2 + 2UF3 proceeds unless the U(IV)/U(III) ratio is kept low. So a Ni-Mo-Cr alloy is rated by its chromium (R6). That is why the molten-salt experiments of the 1960s used Hastelloy N, a nickel alloy with only ~7% Cr, plus redox control.
 - **Steel or nickel alloy in liquid lead** (R2, R6, R7). Nickel dissolves strongly in lead, iron less, chromium in between. A steel survives only if dissolved oxygen keeps an iron–chromium oxide scale stable (R7, conditional, ≤ ~550 °C). An alumina-forming FeCrAl alloy has a more stable scale. Molybdenum, tungsten and SiC barely dissolve and are compatible without a scale.
 
+## Chemical stability and how we screen it
+
+A short primer, because every rule below rests on it.
+
+**Four meanings of "stable".** A reactor part must be:
+1. **Stable on its own.** No other mix of phases with the same atoms has lower Gibbs energy G = H − TS: the substance lies on the *convex hull* of G against composition.
+2. **Stable next to its neighbours.** No rearrangement of the atoms on both sides of an interface lowers G. Most failures in this project are of this kind: aluminium reducing oxides, liquid Al turning ZrN into AlN.
+3. **Stable in practice (kinetics).** A favourable reaction may be too slow to matter: protective scales, slow diffusion, slow dissolution.
+4. **Stable physically.** No melting, evaporation or creep, and survival under irradiation and transmutation.
+
+**What drives (1) and (2).**
+- **Bond energy H** is largest when elements differ strongly in electronegativity (oxides, nitrides, halides) or form strong covalent bonds (borides, carbides).
+- **Entropy S** favours disorder, and its weight T·S grows with temperature: evaporation, dissociation and **dissolution** all win at high temperature.
+
+At 1,500–2,000 K almost nothing is inert. The practical question becomes whether a material dissolves or reacts **slowly enough**.
+
+**Finite, not infinite.** Compositions are continuous, but for a given set of elements the number of distinct phases is small. The Gibbs phase rule allows at most C coexisting phases for C components at fixed T and P. About 90 usable elements give 4,005 binary and ~117,000 ternary systems. The element pre-screen (S2) leaves ~25–30 elements for a hot fast core, so ~300 binaries and ~2,300 ternaries, which a computer can screen.
+
+**Heuristics, from cheapest to most reliable** (the fidelity ladder of P7):
+
+| Tool | Predicts | Evidence | In our tooling |
+| --- | --- | --- | --- |
+| Element pre-screen | Absorption, moderation, melting, volatility | E2–E3 | Property database |
+| Miedema model | Metal–metal mixing and compound enthalpy: negative means compounds or dissolution, positive means immiscibility | E4 | `htfbr_data/miedema.py`, matrix below |
+| Hume-Rothery rules, periodic-table analogues (Mo≈W, Zr≈Hf, Nb≈Ta), Pettifor maps | Solid solubility; missing data by analogy; existence of binary compounds | E4–E5 | Manual |
+| Ellingham ranking (ΔG per mole of O, N, C, F, Cl) | Which element takes the oxygen or nitrogen from which (R1) | E3 | JANAF in the database |
+| Trouton's rule, Clausius–Clapeyron | Vapour pressure from a boiling point (R4) | E3–E4 | `htfbr_data/thermo.py` |
+| Homologous temperature T/T_m; Pilling–Bedworth ratio | Creep and fast diffusion above ~0.5–0.6 T_m; whether an oxide scale protects | E4 | Manual |
+| Materials Project (DFT, 0 K convex hull) | Which compounds exist, including ternaries and actinides with no assessment | E4 | `htfbr-data mp` |
+| CALPHAD | Phase equilibria and solubilities at temperature | E2–E3 | pycalphad, [coverage](../data/calphad-coverage.md) |
+| Experiment | Kinetics, dissolution rate, irradiation | E1 | Go/no-go tests |
+
+**Two families of design dodge chemistry altogether:**
+- **Same-element interfaces:** AlN against Al, or a frozen-fuel skull against the fuel.
+- **Immiscible pairs:** liquids or solids that refuse to mix.
+
+The screen looks for both.
+
+### The liquid-metal compatibility matrix
+
+[`docs/data/compatibility-matrix.md`](../data/compatibility-matrix.md) is generated from the database. Every candidate solid metal is screened against every liquid metal (fuel, coolant, carrier) at 1,500 and 2,000 K. Each pair is classified, with explicit thresholds in `htfbr_data/compat.py`, as **compounds**, **dissolves**, **slight**, **resists** or **conflict** (Miedema and Materials Project disagree). The inputs:
+- Materials Project compounds on the hull;
+- Miedema's intermetallic enthalpy;
+- a regular-solution solubility estimate (Richards' rule for the entropy of fusion);
+- the liquid miscibility gap.
+
+Calibration tests in `tests/test_compat.py` require the screen to pass the known-good cases (steel in Na and Pb, Nb in Li) and the known aluminides and immiscible pairs. Against 73 assessed CALPHAD liquids, Miedema's sign is right in 62 cases, and in 31 of 33 strongly interacting ones.
+
+First results *(E4)*:
+- **Liquid Al forms compounds with every candidate metal**, so an Al-facing wall needs a ceramic barrier.
+- **No metal resists liquid U or Pu.** Ni, Fe, Ti and Re form compounds; W, Mo, Ta, Nb, V and Cr dissolve. The solubility estimate is crude for very refractory metals.
+- **U and Pu form compounds with Pb, Bi and Sn** (Materials Project: PuPb3, UBi2, USn3), **but are immiscible with Ca, Mg, Na and Li**. Ca and Mg are therefore the natural carriers or boiling caps in contact with liquid fuel, not Pb.
+
 ## Guiding principle: search without enumerating, reject only on evidence
 
 **Adopted 2026-11-20 ([D-0006](../decisions/D-0006-materials-search-strategy.md)).** These seven rules govern how every step above is applied. Their purpose is to keep the search tractable while making the risk of discarding a good combination very low.
@@ -175,12 +228,12 @@ Some conditions are given as approximate ranges; they will be pinned to sourced 
 | Component profiles | This page (S1) | Done |
 | Element pre-screen table per component | Generated report from the database | To build: database has absorption, activation and ξ |
 | Candidate list per component and class | `docs/materials/` pages plus the [long list](materials-screening.md#initial-long-list) | Partial; to be regenerated by class |
-| Pairwise verdicts (rule, partner, temperature window, verdict, evidence level, source) | `config/compatibility.yaml`, rendered into a compatibility matrix page and into each material page | To build |
-| Calibration cases (P6) | `config/calibration_cases.yaml`; automated tests once the rules are coded | Cases listed; tests to build |
+| Pairwise verdicts (rule, partner, temperature window, verdict, evidence level, source) | Liquid-metal pairs: generated [compatibility matrix](../data/compatibility-matrix.md) (Miedema + Materials Project, E4). Ceramic–metal pairs (R1 exchange): to build | Metal–metal done (heuristic); ceramics to build |
+| Calibration cases (P6) | `config/calibration_cases.yaml`; `tests/test_compat.py` covers CAL-01, CAL-03 and CAL-04 for the metal screen | Metal screen tested; salt and ceramic cases to build |
 | Rejection log and near-miss report (P6) | Generated on every screening run | To build |
 | R1 exchange-reaction calculator | `htfbr_data` (JANAF ΔfG° at temperature, per mole of reactant) | To build: JANAF data already loaded |
 | Phase diagrams and alloy stability (R3, R10) | pycalphad with open databases ([coverage](../data/calphad-coverage.md): 13 of 38 needed systems; actinides missing) | Data collection built; calculations to build |
-| Liquid-metal screen (R2) | Miedema estimator plus literature solubility entries | To build |
+| Liquid-metal screen (R2) | `htfbr_data/miedema.py` (de Boer parameters via matminer 0.9.3, source `miedema_params`) + Materials Project hulls (`htfbr-data mp`) + validation against CALPHAD liquids | Built (E4 heuristic); literature solubility entries to add |
 | Salt properties (R9) | ORNL MSTDB-TP/TC (registration needed) plus JANAF | Blocked: needs access |
 
 ## What this changes in the current docs

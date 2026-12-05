@@ -7,6 +7,9 @@
                        process ENDF/B-VIII.0 evaluations (needs the conda env with NJOY + OpenMC)
   manual               load data/manual/*.csv
   calphad              fetch CALPHAD databases, record assessed systems, derive SGTE melting points
+  miedema              fetch Miedema model parameters (pinned matminer wheel)
+  mp [SYSTEM ...]      fetch Materials Project entries for chemical systems (default: config/targets.yaml compat)
+  compat               build the liquid-metal / solid compatibility matrix -> docs/data/compatibility-matrix.md
   build                init + livechart + janaf + manual (+ endf unless --no-endf)
   check                compare doc claims with the database -> reports/claims_check.{md,csv}
   docs [--check]       regenerate doc indexes, material database facts and claims page; validate links
@@ -63,6 +66,23 @@ def cmd_calphad(con, a):
     cov = calphad.coverage(con, t["calphad_systems_needed"])
     have = sum(bool(c["databases"]) for c in cov)
     print(f"assessed systems recorded: {n}; needed systems covered: {have}/{len(cov)}")
+
+
+def cmd_miedema(con, a):
+    from .ingest import miedema
+    print(f"Miedema parameter rows: {miedema.ingest(con, refresh=a.refresh)}")
+
+
+def cmd_mp(con, a):
+    from .ingest import mp
+    systems = a.systems or mp.systems_from_targets(_targets())
+    print(f"Materials Project entries: {mp.ingest(con, systems, refresh=a.refresh)} in {len(systems)} systems")
+
+
+def cmd_compat(con, a):
+    from . import compat
+    out = compat.build(con, _targets()["compat"])
+    print(f"compatibility matrix: {out}")
 
 
 def cmd_manual(con, a):
@@ -133,8 +153,10 @@ def main(argv=None):
     p.add_argument("--db", default=str(DEFAULT_DB))
     p.add_argument("--refresh", action="store_true", help="re-download instead of using cached raw files")
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("init", "livechart", "janaf", "manual", "calphad", "check", "status"):
+    for name in ("init", "livechart", "janaf", "manual", "calphad", "check", "status", "miedema", "compat"):
         sub.add_parser(name)
+    m = sub.add_parser("mp")
+    m.add_argument("systems", nargs="*", help="chemical systems, e.g. Al-U W-Al-N")
     d = sub.add_parser("docs")
     d.add_argument("--check", action="store_true", help="report what would change and fail if anything would")
     e = sub.add_parser("endf")

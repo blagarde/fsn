@@ -266,15 +266,6 @@ sources:
     status: blocked
     notes: Requires registration; host not in the allowlist. Needed for chloride and fluoride fuel salts. Its CALPHAD companion MSTDB-TC (Thermochimica format) is the key salt phase-equilibrium source; not found in a public mirror.
 
-  - source_id: materials_project
-    name: Materials Project
-    url: https://materialsproject.org
-    tier: C
-    kind: materials
-    access: api
-    status: blocked
-    notes: DFT formation energies and structures; needs an API key and host access. Use only where no measured data exist.
-
   - source_id: asme_bpvc_iii5
     name: ASME BPVC Section III Division 5 (high-temperature reactors)
     tier: B
@@ -290,3 +281,28 @@ sources:
     access: manual
     status: manual
     notes: Every manual entry must give a DOI or full reference in its locator.
+
+  - source_id: miedema_params
+    name: Miedema model parameters (de Boer et al. tabulation, as distributed with matminer 0.9.3)
+    publisher: matminer project (Hacking Materials group, LBNL); original values from de Boer et al.
+    url: https://files.pythonhosted.org/packages/33/aa/fb6549d287370add4c875659721b1963d2e26a07d3fa74c7cd832ce04756/matminer-0.9.3-py3-none-any.whl
+    version: matminer 0.9.3, member matminer/utils/data_files/Miedema.csv
+    tier: B
+    kind: thermochemistry-model
+    access: download
+    status: implemented
+    license: BSD (matminer); parameters from the published book
+    citation: 'F.R. de Boer, R. Boom, W.C.M. Mattens, A.R. Miedema, A.K. Niessen, "Cohesion in Metals - Transition Metal Alloys", North-Holland (1988) (verify table-by-table against the book).'
+    notes: Molar volume, Wigner-Seitz electron density n_ws, work-function electronegativity phi*, valence, volume-correction constant a, hybridisation R, transformation enthalpy for 72 elements including Th, U, Pu. Used for heuristic (evidence E4) alloy and liquid-metal compatibility screening.
+
+  - source_id: materials_project
+    name: Materials Project (computed DFT formation energies and convex hulls)
+    publisher: Lawrence Berkeley National Laboratory
+    url: https://api.materialsproject.org/materials/summary/
+    tier: C
+    kind: thermochemistry-computed
+    access: api
+    status: implemented
+    license: CC BY 4.0
+    citation: 'A. Jain et al., "The Materials Project: A materials genome approach to accelerating materials innovation", APL Materials 1 (2013) 011002.'
+    notes: 0 K DFT (GGA/GGA+U, mixing scheme) formation energy per atom and energy above the convex hull for every computed compound of a chemical system. No temperature or entropy; compounds on or near the hull (< 25 meV/atom) are taken as existing. Requests are cached as artifacts; the API key is injected by the session proxy.

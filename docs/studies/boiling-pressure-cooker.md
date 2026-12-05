@@ -96,7 +96,7 @@ A higher-melting fuel would lift that ceiling. Thorium metal freezes at 2,023 K 
 | --- | --- | --- |
 | Boiling instabilities near the set point (chugging, geysering, density waves) | The cap must act smoothly, not oscillate | Coupled boiling-kinetics model ([Q-062](../open-questions.md)) |
 | W–U interaction at 1,830 K for years | Tube life | Capsule tests ([Q-021](../open-questions.md), [Q-030](../open-questions.md)) |
-| Pb in contact with U–Pu: mutual solubility; Pu carried into the vapour | Fuel composition drift, Pu in the plenum | CALPHAD with actinides ([Q-014](../open-questions.md)), [Q-020](../open-questions.md) |
+| **Pb reacts with the fuel.** The [compatibility screen](../data/compatibility-matrix.md) finds U and Pu form compounds with Pb (Miedema −35 and −49 kJ/mol; Materials Project: PuPb3). Pu would be drawn out of the fuel into the cap layer | Fuel composition drift, Pu in the plenum | **Switch the cap to Ca**, which is immiscible with U and Pu (gap up to ~3,800–6,700 K): it boils at 1,774 K at 1 bar and 2,000 K at 3.1 bar *(db)*. Mg is immiscible with U but mixes with Pu above ~900 K. Confirm with CALPHAD ([Q-014](../open-questions.md), [Q-020](../open-questions.md)) |
 | TiB2 layer in flowing Al at 1,713 K: dissolution rate, cracking under thermal cycling | Barrier life; one crack exposes W to Al | Dissolution-kinetics tests ([Q-036](../open-questions.md)) |
 | Fission gases (Kr, Xe) accumulate in the plenum | Pressure rises and shifts the cap | Vent through the common header with a gas clean-up loop |
 | Positive Al void worth (A2-like cores: +5,000 pcm) | Losing Al from around the pins adds reactivity | OpenMC Al-void case for this core |

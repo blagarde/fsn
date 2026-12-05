@@ -211,6 +211,11 @@ def generate(con: sqlite3.Connection | None = None, check: bool = False) -> list
         if page:
             write(DOCS / "data" / "calphad-coverage.md", page)
 
+        from . import compat
+        page = compat.page(con)
+        if page:
+            write(DOCS / "data" / "compatibility-matrix.md", page)
+
     report = ROOT / "reports" / "claims_check.md"
     if report.exists():
         body = report.read_text().replace("# Claims check", "# Claims check: doc figures vs property database", 1)

@@ -1,0 +1,513 @@
+[
+ {
+  "system": "Al-Ce",
+  "db": "cost507",
+  "calphad_kJ_mol": -41.851916625880854,
+  "miedema_kJ_mol": -46.57870262682541,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Cr",
+  "db": "cost507",
+  "calphad_kJ_mol": -7.235998177295929,
+  "miedema_kJ_mol": -20.306618940398742,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Cu",
+  "db": "cost507",
+  "calphad_kJ_mol": -16.69504590875229,
+  "miedema_kJ_mol": -10.48219668886652,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Li",
+  "db": "cost507",
+  "calphad_kJ_mol": -10.38720011422722,
+  "miedema_kJ_mol": -3.3601308491081716,
+  "same_sign": true
+ },
+ {
+  "system": "Cu-Li",
+  "db": "cost507",
+  "calphad_kJ_mol": 16.499583343854944,
+  "miedema_kJ_mol": -4.728419567986404,
+  "same_sign": false
+ },
+ {
+  "system": "Al-Fe",
+  "db": "cost507",
+  "calphad_kJ_mol": -22.986417408578752,
+  "miedema_kJ_mol": -21.534522991241634,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Mn",
+  "db": "cost507",
+  "calphad_kJ_mol": -16.533665726036155,
+  "miedema_kJ_mol": -29.173328418541438,
+  "same_sign": true
+ },
+ {
+  "system": "Fe-Mn",
+  "db": "cost507",
+  "calphad_kJ_mol": -0.9889134696486872,
+  "miedema_kJ_mol": 0.28958906319619787,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Mg",
+  "db": "cost507",
+  "calphad_kJ_mol": -3.0022909556129744,
+  "miedema_kJ_mol": -1.67829180833362,
+  "same_sign": true
+ },
+ {
+  "system": "Li-Mg",
+  "db": "cost507",
+  "calphad_kJ_mol": -3.731367043476959,
+  "miedema_kJ_mol": -0.3295860664563881,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Si",
+  "db": "cost507",
+  "calphad_kJ_mol": -2.9102832375008583,
+  "miedema_kJ_mol": 14.624184820975845,
+  "same_sign": false
+ },
+ {
+  "system": "Mg-Si",
+  "db": "cost507",
+  "calphad_kJ_mol": -20.635868659547718,
+  "miedema_kJ_mol": 7.947778372164358,
+  "same_sign": false
+ },
+ {
+  "system": "Mn-Si",
+  "db": "cost507",
+  "calphad_kJ_mol": -34.90920780213787,
+  "miedema_kJ_mol": -22.10896580802953,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Nd",
+  "db": "cost507",
+  "calphad_kJ_mol": -38.204094797870056,
+  "miedema_kJ_mol": -46.468638904402795,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Sn",
+  "db": "cost507",
+  "calphad_kJ_mol": 4.077204893933158,
+  "miedema_kJ_mol": 4.166155421699237,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Zn",
+  "db": "cost507",
+  "calphad_kJ_mol": 2.616321431276985,
+  "miedema_kJ_mol": 0.6426903257498405,
+  "same_sign": true
+ },
+ {
+  "system": "Sn-Zn",
+  "db": "cost507",
+  "calphad_kJ_mol": 1.5540099359188462,
+  "miedema_kJ_mol": 1.0646635371753048,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Ti",
+  "db": "cost507",
+  "calphad_kJ_mol": -27.054184430503852,
+  "miedema_kJ_mol": -40.613800162809554,
+  "same_sign": true
+ },
+ {
+  "system": "Al-V",
+  "db": "cost507",
+  "calphad_kJ_mol": -12.662086029247279,
+  "miedema_kJ_mol": -26.93011496081084,
+  "same_sign": true
+ },
+ {
+  "system": "Ti-V",
+  "db": "cost507",
+  "calphad_kJ_mol": 0.34484053813674836,
+  "miedema_kJ_mol": -1.6525271957440353,
+  "same_sign": false
+ },
+ {
+  "system": "Al-Y",
+  "db": "cost507",
+  "calphad_kJ_mol": -50.58273795765548,
+  "miedema_kJ_mol": -46.50064984152715,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Zr",
+  "db": "cost507",
+  "calphad_kJ_mol": -31.23654895488103,
+  "miedema_kJ_mol": -55.44059804855415,
+  "same_sign": true
+ },
+ {
+  "system": "Ce-Mg",
+  "db": "cost507",
+  "calphad_kJ_mol": -9.876975812663003,
+  "miedema_kJ_mol": -8.483326111771259,
+  "same_sign": true
+ },
+ {
+  "system": "Cr-Cu",
+  "db": "cost507",
+  "calphad_kJ_mol": 15.697553773006337,
+  "miedema_kJ_mol": 12.364994931329063,
+  "same_sign": true
+ },
+ {
+  "system": "Cr-Mg",
+  "db": "cost507",
+  "calphad_kJ_mol": 23.60870030311146,
+  "miedema_kJ_mol": 21.808838827964713,
+  "same_sign": true
+ },
+ {
+  "system": "Cr-Mn",
+  "db": "cost507",
+  "calphad_kJ_mol": -3.7527883984453365,
+  "miedema_kJ_mol": 2.1414730121109025,
+  "same_sign": false
+ },
+ {
+  "system": "Cr-Si",
+  "db": "cost507",
+  "calphad_kJ_mol": -29.743656435253207,
+  "miedema_kJ_mol": -14.544681571471116,
+  "same_sign": true
+ },
+ {
+  "system": "Cr-Ti",
+  "db": "cost507",
+  "calphad_kJ_mol": 1.3105824823722068,
+  "miedema_kJ_mol": -7.377725156638892,
+  "same_sign": false
+ },
+ {
+  "system": "Cr-Zn",
+  "db": "cost507",
+  "calphad_kJ_mol": 4.751136303217543,
+  "miedema_kJ_mol": -2.2343369192825713,
+  "same_sign": false
+ },
+ {
+  "system": "Cr-Zr",
+  "db": "cost507",
+  "calphad_kJ_mol": -3.2528987546173447,
+  "miedema_kJ_mol": -11.89146126919576,
+  "same_sign": true
+ },
+ {
+  "system": "Cu-Fe",
+  "db": "cost507",
+  "calphad_kJ_mol": 9.021426608904774,
+  "miedema_kJ_mol": 12.833423556432619,
+  "same_sign": true
+ },
+ {
+  "system": "Cu-Mg",
+  "db": "cost507",
+  "calphad_kJ_mol": -9.23547621557703,
+  "miedema_kJ_mol": -4.9339329714924585,
+  "same_sign": true
+ },
+ {
+  "system": "Cu-Ni",
+  "db": "cost507",
+  "calphad_kJ_mol": 3.014415084437118,
+  "miedema_kJ_mol": 3.477984390370272,
+  "same_sign": true
+ },
+ {
+  "system": "Mg-Ni",
+  "db": "cost507",
+  "calphad_kJ_mol": -10.556243290008803,
+  "miedema_kJ_mol": -5.599096078254599,
+  "same_sign": true
+ },
+ {
+  "system": "Cu-Si",
+  "db": "cost507",
+  "calphad_kJ_mol": -9.859431753157056,
+  "miedema_kJ_mol": 4.695415266182438,
+  "same_sign": false
+ },
+ {
+  "system": "Cu-Zn",
+  "db": "cost507",
+  "calphad_kJ_mol": -10.179109651607272,
+  "miedema_kJ_mol": -5.676909904623611,
+  "same_sign": true
+ },
+ {
+  "system": "Cu-Zr",
+  "db": "cost507",
+  "calphad_kJ_mol": -15.409899567152198,
+  "miedema_kJ_mol": -22.561664406381034,
+  "same_sign": true
+ },
+ {
+  "system": "Fe-Mg",
+  "db": "cost507",
+  "calphad_kJ_mol": 15.33875461751067,
+  "miedema_kJ_mol": 15.741233599315317,
+  "same_sign": true
+ },
+ {
+  "system": "Fe-Si",
+  "db": "cost507",
+  "calphad_kJ_mol": -41.107731053433646,
+  "miedema_kJ_mol": -11.952994354167256,
+  "same_sign": true
+ },
+ {
+  "system": "Li-Zr",
+  "db": "cost507",
+  "calphad_kJ_mol": 24.99936870281055,
+  "miedema_kJ_mol": 27.36444127807052,
+  "same_sign": true
+ },
+ {
+  "system": "Mg-Mn",
+  "db": "cost507",
+  "calphad_kJ_mol": 4.781129264412506,
+  "miedema_kJ_mol": 8.023569120950395,
+  "same_sign": true
+ },
+ {
+  "system": "Mg-Y",
+  "db": "cost507",
+  "calphad_kJ_mol": -6.4263072295646415,
+  "miedema_kJ_mol": -7.832133389142578,
+  "same_sign": true
+ },
+ {
+  "system": "Mg-Zn",
+  "db": "cost507",
+  "calphad_kJ_mol": 3.904574031627766,
+  "miedema_kJ_mol": -3.506013060948126,
+  "same_sign": false
+ },
+ {
+  "system": "Mg-Zr",
+  "db": "cost507",
+  "calphad_kJ_mol": 3.500871594151657,
+  "miedema_kJ_mol": 3.2275951749378113,
+  "same_sign": true
+ },
+ {
+  "system": "Mn-Ti",
+  "db": "cost507",
+  "calphad_kJ_mol": -8.501544108512535,
+  "miedema_kJ_mol": -8.11790431328413,
+  "same_sign": true
+ },
+ {
+  "system": "Si-Sn",
+  "db": "cost507",
+  "calphad_kJ_mol": 6.337062355814676,
+  "miedema_kJ_mol": 23.364326900479753,
+  "same_sign": true
+ },
+ {
+  "system": "Si-Ti",
+  "db": "cost507",
+  "calphad_kJ_mol": -63.99233549887713,
+  "miedema_kJ_mol": -43.942285797055234,
+  "same_sign": true
+ },
+ {
+  "system": "Si-V",
+  "db": "cost507",
+  "calphad_kJ_mol": -45.27021296542632,
+  "miedema_kJ_mol": -25.653346133682447,
+  "same_sign": true
+ },
+ {
+  "system": "Si-Y",
+  "db": "cost507",
+  "calphad_kJ_mol": -53.17985450506475,
+  "miedema_kJ_mol": -48.17206477070124,
+  "same_sign": true
+ },
+ {
+  "system": "Si-Zn",
+  "db": "cost507",
+  "calphad_kJ_mol": 1.9614510349343182,
+  "miedema_kJ_mol": 16.154325949505267,
+  "same_sign": true
+ },
+ {
+  "system": "Si-Zr",
+  "db": "cost507",
+  "calphad_kJ_mol": -47.498800535340024,
+  "miedema_kJ_mol": -61.98051210536117,
+  "same_sign": true
+ },
+ {
+  "system": "Sn-Ti",
+  "db": "cost507",
+  "calphad_kJ_mol": -22.606734977125466,
+  "miedema_kJ_mol": -34.27066745478967,
+  "same_sign": true
+ },
+ {
+  "system": "Cr-Fe",
+  "db": "oc-steel1",
+  "calphad_kJ_mol": -3.637408146258909,
+  "miedema_kJ_mol": -1.4476952394142986,
+  "same_sign": true
+ },
+ {
+  "system": "Cr-V",
+  "db": "oc-steel1",
+  "calphad_kJ_mol": -2.4662769162598126,
+  "miedema_kJ_mol": -1.937886746937168,
+  "same_sign": true
+ },
+ {
+  "system": "Fe-V",
+  "db": "oc-steel1",
+  "calphad_kJ_mol": -8.682356125467122,
+  "miedema_kJ_mol": -7.066142142582992,
+  "same_sign": true
+ },
+ {
+  "system": "Fe-Mo",
+  "db": "oc-steel1",
+  "calphad_kJ_mol": -1.7313670826291492,
+  "miedema_kJ_mol": -1.9770766834506697,
+  "same_sign": true
+ },
+ {
+  "system": "Cr-Mo",
+  "db": "oc-steel1",
+  "calphad_kJ_mol": 3.9602140649460926,
+  "miedema_kJ_mol": 0.3819882869793792,
+  "same_sign": true
+ },
+ {
+  "system": "Mo-Ni",
+  "db": "oc-mo-ni-re",
+  "calphad_kJ_mol": -11.638368162115599,
+  "miedema_kJ_mol": -7.301188511878602,
+  "same_sign": true
+ },
+ {
+  "system": "Mo-Re",
+  "db": "oc-mo-ni-re",
+  "calphad_kJ_mol": -4.398852485705735,
+  "miedema_kJ_mol": -6.7756917904960945,
+  "same_sign": true
+ },
+ {
+  "system": "Ni-Re",
+  "db": "oc-mo-ni-re",
+  "calphad_kJ_mol": 5.3699519951516415,
+  "miedema_kJ_mol": 2.290884025765917,
+  "same_sign": true
+ },
+ {
+  "system": "Cr-Ta",
+  "db": "pc-cr-ta",
+  "calphad_kJ_mol": -4.665711324735603,
+  "miedema_kJ_mol": -6.673195288407524,
+  "same_sign": true
+ },
+ {
+  "system": "Al-Ni",
+  "db": "pc-al-ni",
+  "calphad_kJ_mol": -51.76270414073778,
+  "miedema_kJ_mol": -32.52128505340407,
+  "same_sign": true
+ },
+ {
+  "system": "Cr-Ni",
+  "db": "pc-cr-ni",
+  "calphad_kJ_mol": -3.6025949550281657,
+  "miedema_kJ_mol": -6.648552705255545,
+  "same_sign": true
+ },
+ {
+  "system": "Pb-Sn",
+  "db": "pc-pb-sn",
+  "calphad_kJ_mol": 1.280848534737015,
+  "miedema_kJ_mol": 1.5244284390520535,
+  "same_sign": true
+ },
+ {
+  "system": "Fe-Sn",
+  "db": "tc-zirc",
+  "calphad_kJ_mol": 6.767964571067452,
+  "miedema_kJ_mol": -1.0324293684468235,
+  "same_sign": false
+ },
+ {
+  "system": "Sn-Zr",
+  "db": "tc-zirc",
+  "calphad_kJ_mol": -43.21776668245651,
+  "miedema_kJ_mol": -57.434085994543864,
+  "same_sign": true
+ },
+ {
+  "system": "Cr-Nb",
+  "db": "tc-zirc",
+  "calphad_kJ_mol": -2.565467426524323,
+  "miedema_kJ_mol": -7.1571287885896675,
+  "same_sign": true
+ },
+ {
+  "system": "Fe-Nb",
+  "db": "tc-zirc",
+  "calphad_kJ_mol": -12.04509630619068,
+  "miedema_kJ_mol": -15.597889140032775,
+  "same_sign": true
+ },
+ {
+  "system": "Fe-Zr",
+  "db": "tc-zirc",
+  "calphad_kJ_mol": -15.766350609814152,
+  "miedema_kJ_mol": -24.39648965474778,
+  "same_sign": true
+ },
+ {
+  "system": "Nb-Sn",
+  "db": "tc-zirc",
+  "calphad_kJ_mol": 6.8498482677522405,
+  "miedema_kJ_mol": -14.447170005293927,
+  "same_sign": false
+ },
+ {
+  "system": "Nb-Zr",
+  "db": "tc-zirc",
+  "calphad_kJ_mol": 2.5692567278197966,
+  "miedema_kJ_mol": 3.9616273919210414,
+  "same_sign": true
+ },
+ {
+  "system": "Ni-Zr",
+  "db": "tc-zirc",
+  "calphad_kJ_mol": -49.948361162029165,
+  "miedema_kJ_mol": -48.32865414140509,
+  "same_sign": true
+ },
+ {
+  "system": "V-Zr",
+  "db": "tc-zirc",
+  "calphad_kJ_mol": -0.20716813531558728,
+  "miedema_kJ_mol": -3.648363177534058,
+  "same_sign": true
+ }
+]
