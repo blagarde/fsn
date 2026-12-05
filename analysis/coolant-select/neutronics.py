@@ -14,13 +14,20 @@ import cases as CS, core  # noqa: E401,E402
 import neutronics as N  # noqa: E402
 
 XS = ROOT / "data" / "openmc" / "cross_sections.xml"
-rows = [r for r in json.loads((HERE / "results" / "study.json").read_text()) if r.get("T_out") == 1500.0 and "pu" in r]
+import importlib.util as _u
+_spec = _u.spec_from_file_location("cs_study", HERE / "study.py"); _st = _u.module_from_spec(_spec)
+FUEL = sys.argv[1] if len(sys.argv) > 1 else "UN"
+sys.argv = [sys.argv[0], FUEL]
+_spec.loader.exec_module(_st)
+SUFFIX = "" if FUEL == "UN" else f"_{FUEL}"
+T_OUT0 = _st.FUELS[FUEL]["bands"][0][1]
+rows = [r for r in json.loads((HERE / "results" / f"study{SUFFIX}.json").read_text()) if r.get("T_out") == T_OUT0 and "pu" in r]
 
 def keff(spec, row, cool_df):
     T_c = 0.5 * (row["T_in"] + row["T_out"])
     reg = core.region(spec, row["T_fuel_avg_K"], T_c, cool_density_factor=cool_df)
     mix = openmc.Material.mix_materials([m for _, m, _, _ in reg.parts], [f for _, _, f, _ in reg.parts], "vo")
-    mix.temperature = 1350.0
+    mix.temperature = max(1350.0, min(2100.0, row['T_fuel_avg_K']))
     coolant_nucs = set(reg.parts[1][1].get_nuclide_atom_densities()) if len(reg.parts) > 1 else set()
     refl = N.element_material("Mo", 10.0); refl.temperature = 1350.0
     R, H, t = row["R_cm"], row["H_cm"], 30.0
@@ -47,7 +54,7 @@ def keff(spec, row, cool_df):
             os.chdir(cwd)
 
 out = {}
-base = dataclasses.replace(CS.CASES["UN-Pb"], wall="Mo", reflector=("Mo", 10.0, 30.0), T_fuel_limit=2200.0)
+base = dataclasses.replace(CS.CASES["UN-Pb"], reflector=("Mo", 10.0, 30.0), **_st.FUELS[FUEL]["spec"])
 for row in rows:
     spec = dataclasses.replace(base, coolant=row["coolant"], T_in=row["T_in"], T_out=row["T_out"], pu=row["pu"])
     k0, s0, share = keff(spec, row, 1.0)
@@ -56,4 +63,4 @@ for row in rows:
     out[row["coolant"]] = {"k_nominal": k0, "k_voided": k1, "void_worth_pcm": w, "sd_pcm": 1e5 * (s0**2 + s1**2) ** 0.5,
                            "coolant_absorption_share": share, "R_cm": row["R_cm"], "H_cm": row["H_cm"], "pu": row["pu"]}
     print(row["coolant"], out[row["coolant"]], flush=True)
-    (HERE / "results" / "void_openmc.json").write_text(json.dumps(out, indent=1))
+    (HERE / "results" / f"void_openmc{SUFFIX}.json").write_text(json.dumps(out, indent=1))

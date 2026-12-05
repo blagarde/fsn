@@ -11,7 +11,7 @@ Per coolant and band:
             full coolant void; OpenMC infinite-medium nominal / voided check in neutronics.py
   chemistry  wall metals and ceramics that survive the coolant at the outlet temperature, and what the coolant
             does to liquid U and Pu after a breach (docs/data/*compatibility*.md screens, E3-E4)
-Writes results/study.json. Run: /opt/mamba/envs/nuc/bin/python study.py
+Writes results/study.json. Run: /opt/mamba/envs/nuc/bin/python study.py [UN|UPu]
 """
 import dataclasses
 import json
@@ -30,8 +30,20 @@ from htfbr_data.miedema import Miedema  # noqa: E402
 COOLANTS = {  # key in props.coolants(): (screen element, max velocity m/s)
     "Al": ("Al", 6.0), "Pb": ("Pb", 3.0), "Li7": ("Li", 10.0), "Ca": ("Ca", 6.0), "Na": ("Na", 8.0), "He70": (None, 60.0),
 }
-BANDS = [(1200.0, 1500.0), (1500.0, 1800.0)]
-Q3_CAP = 350.0  # MW/m3 core average: ~3 MW/m2 peak at the cladding for 3 mm pins at fuel fraction 0.4 with peaking ~2
+FUELS = {
+    # (U,Pu)N pins: 3 mm fuel radius, 0.5 mm Mo cladding; cap ~3 MW/m2 peak at the cladding
+    "UN": {"bands": [(1200.0, 1500.0), (1500.0, 1800.0)], "q3_cap": 350.0,
+           "spec": dict(fuel="UPuN", shape="cylinder", a_mm=3.0, wall_mm=0.5, wall="Mo", f_fuel=0.40, h_gap=None,
+                        nu_fuel=1.0, T_fuel_limit=2200.0)},
+    # liquid U-Pu in 10 mm-radius W tubes (R/A-family style), convecting (Nu 10); bands kept above the U-Pu solidus
+    # (~1,350-1,400 K) so no fuel freezes on the wall; cap rescaled to the same ~3 MW/m2 peak wall flux
+    "UPu": {"bands": [(1400.0, 1700.0), (1500.0, 1800.0)], "q3_cap": 135.0,
+            "spec": dict(fuel="UPu_liquid", shape="cylinder", a_mm=10.0, wall_mm=1.5, wall="W", f_fuel=0.45, h_gap=None,
+                         nu_fuel=10.0, T_fuel_limit=2373.0)},
+}
+FUEL = sys.argv[1] if len(sys.argv) > 1 else "UN"
+BANDS = FUELS[FUEL]["bands"]
+Q3_CAP = FUELS[FUEL]["q3_cap"]
 WALL_METALS = ["W", "Re", "Mo", "Ta", "Nb", "V", "Cr", "Ti", "Zr", "Hf", "Fe", "Ni"]
 
 
@@ -64,7 +76,7 @@ def pressure_bar(con, el, T):
 def main():
     con = db.connect()
     m = Miedema(con)
-    base = dataclasses.replace(CS.CASES["UN-Pb"], wall="Mo", reflector=("Mo", 10.0, 30.0), T_fuel_limit=2200.0)
+    base = dataclasses.replace(CS.CASES["UN-Pb"], reflector=("Mo", 10.0, 30.0), **FUELS[FUEL]["spec"])
     res = []
     for key, (el, vmax) in COOLANTS.items():
         for T_in, T_out in BANDS:
@@ -92,7 +104,7 @@ def main():
                   f"pump {row['pumping_pct']:.2f} %, p_vap {row['p_vapour_bar_at_outlet']:.2g} bar, void {st.coolant_void_pcm:.0f} pcm, "
                   f"metals {row['chemistry']['metals_ok']}", flush=True)
     (HERE / "results").mkdir(exist_ok=True)
-    (HERE / "results" / "study.json").write_text(json.dumps(res, indent=1, default=str))
+    (HERE / "results" / ("study.json" if FUEL == "UN" else f"study_{FUEL}.json")).write_text(json.dumps(res, indent=1, default=str))
 
 
 if __name__ == "__main__":
