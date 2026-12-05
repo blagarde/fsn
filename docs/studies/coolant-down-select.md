@@ -1,6 +1,6 @@
 # Study: coolant down-select (Al, Pb, Li-7, Ca, Na, He)
 
-**Status:** first comparison (2026-12-05). Should aluminium remain the reference coolant, given the [compatibility screens](../data/compatibility-matrix.md)? Code: [`analysis/coolant-select/`](../../analysis/coolant-select/) (`study.py` thermal and chemistry, `neutronics.py` OpenMC void worth). Proposed outcome: [D-0008](../decisions/D-0008-coolant-down-select.md) (awaiting approval).
+**Status:** first comparison (2026-12-05), with nitride pins and with liquid U–Pu fuel. Should aluminium remain the reference coolant, given the [compatibility screens](../data/compatibility-matrix.md)? Code: [`analysis/coolant-select/`](../../analysis/coolant-select/) (`study.py` thermal and chemistry, `neutronics.py` OpenMC void worth). Proposed outcome: [D-0008](../decisions/D-0008-coolant-down-select.md) (awaiting approval).
 
 ## Basis
 
@@ -34,6 +34,32 @@ At 1,200 → 1,500 K the ranking is the same. Na still needs 9 bar, and Li 0.45 
 - **The one-group model gets coolant void worth wrong** for these cores: −1,790 pcm for Pb where OpenMC finds +3,020, and +2,310 for Al against +6,240.
 - **What changes:** the void figures in the [core-thermal study](core-thermal.md) (for example "UN / Pb −1,310 pcm") are superseded. Void worths must come from transport ([Q-064](../open-questions.md)).
 - **Every liquid-metal coolant has a positive void worth** in a compact fast core of this kind. Only gas is near zero.
+
+## Rerun with liquid U–Pu fuel (R- and A-family style)
+
+The same comparison with the fuel the affected designs actually use (`python study.py UPu`, `python neutronics.py UPu`):
+- **Pins:** liquid U–Pu (Pu fraction set by criticality) in W tubes of 10 mm fuel radius with a 1.5 mm wall, fuel fraction 0.45, convecting fuel (Nu 10).
+- **Fuel limit:** 2,373 K.
+- **Equal footing:** power density capped at 135 MW/m³, about 3 MW/m² peak at the tube wall.
+- **Coolant band:** 1,400 → 1,700 K, kept above the U–Pu solidus so no fuel freezes on the wall. The 1,500 → 1,800 K band gives the same picture.
+
+| | Al | Pb | Li-7 | Ca | Na | He 7 MPa |
+| --- | --- | --- | --- | --- | --- | --- |
+| Core volume / Pu fraction / fissile | 7.4 m³ / 10.8% / 4.1 t | 8.3 m³ / 9.0% / 3.9 t | 7.4 m³ / 11.2% / 4.3 t | 7.4 m³ / 9.4% / 3.6 t | 7.4 m³ / 10.2% / 3.9 t | 119 m³ / 7.4% / 46 t |
+| Coolant void worth, OpenMC (finite core) | **+7,280 pcm** | **+2,610** | **+7,150** | +2,930 | +3,210 | +310 |
+| Coolant share of absorptions, OpenMC | 0.4% | 0.6% | 0.02% | 1.9% | 0.1% | 0 |
+| Conversion ratio, core only (one-group) | 1.31 | **1.42** | 1.29 | 1.34 | 1.34 | 1.66 |
+| Peak fuel / peak wall flux | 1,775 K / 3.3 MW/m² | 1,800 K / 2.9 | 1,773 K / 3.1 | 1,790 K / 3.0 | 1,796 K / 3.1 | 1,729 K / 0.2 |
+| Core pumping | ~0% | 0.02% | ~0% | 0.01% | ~0% | 1.1% |
+
+OpenMC k_eff of these model-sized cores is 0.95–1.04, the usual ±5,000 pcm of the one-group sizing.
+
+**What changes with liquid fuel:**
+- **Lead's core-size penalty mostly disappears** (8.3 against 7.4 m³). The wider tubes make the power-density cap, not lead's 3 m/s velocity limit, the binding constraint.
+- **Lead keeps the lowest void worth of the liquids (+2,600 pcm) and the best breeding (CR 1.42).**
+- **Calcium is a close second** (void +2,900, CR 1.34), with a 1.9% absorption share.
+- **Aluminium and lithium-7 have void worths 2.5–3× larger** (+7,200 pcm).
+- The ranking is the same as with nitride pins, so the proposed [D-0008](../decisions/D-0008-coolant-down-select.md) holds for the designs it would affect, and somewhat more strongly.
 
 ## Reading
 
