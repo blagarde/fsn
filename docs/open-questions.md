@@ -79,3 +79,10 @@ Numbered so design and material pages can point at them. Close a question by rec
 | Q-061 | Creep-rupture strength of W, W-Re, Mo-TZM, Ta alloys at 1,600–2,200 K, entered with locators | data | [boiling-fuel study](studies/boiling-pressure-cooker.md), A2, X1, R1–R3 | open |
 | Q-062 | Coupled boiling-kinetics model of the thermostat mode: onset of boiling, void distribution, chugging and density-wave stability, sharpness of the temperature cap | calc | [boiling-fuel study](studies/boiling-pressure-cooker.md), Q-052 | open |
 | Q-063 | Frozen-fuel skull on a cooled wall: thickness, Pu segregation, stability under power changes; ways to use the hot fuel directly | calc → test | [boiling-fuel study](studies/boiling-pressure-cooker.md) | open |
+
+## Coolant selection
+
+| ID | Question | Kind | Blocks | Status |
+| --- | --- | --- | --- | --- |
+| Q-064 | Void worth is positive for every liquid-metal coolant in compact fast cores (+2,700 to +6,300 pcm, OpenMC). Which geometry or design argument makes voiding impossible or harmless, and what is the void worth of each design at its real size (transport, not one-group)? | calc | all liquid-cooled designs, [D-0008](decisions/D-0008-coolant-down-select.md) | open |
+| Q-065 | Mass transfer of W, Mo and Re in flowing Pb at 1,600–1,900 K with a temperature gradient | test | [D-0008](decisions/D-0008-coolant-down-select.md), R2, X1 | open |

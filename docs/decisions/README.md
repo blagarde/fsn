@@ -11,3 +11,4 @@ One file per decision, newest last. Copy [the template](_template.md) for a new 
 | [D-0005](D-0005-docs-in-repo.md) | Project documentation lives in this repository | 2026-11-20 | accepted |
 | [D-0006](D-0006-materials-search-strategy.md) | Materials search strategy (guiding principle) | 2026-11-20 | accepted |
 | [D-0007](D-0007-prioritise-radiative-coupling.md) | Prioritise the radiatively coupled pool (L7) for detailed design | 2026-11-20 | accepted |
+| [D-0008](D-0008-coolant-down-select.md) | Coolant down-select: Pb reference above 1,500 K, Ca where coolant meets fuel, Al conditional, He for radiative cores | 2026-12-05 | proposed |

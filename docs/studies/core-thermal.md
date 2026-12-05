@@ -114,7 +114,7 @@ Design mode works the way a core is actually sized. First the core is sized so t
 
 1. **Radiative coupling's price is confirmed independently.** At 15–29 MW/m³, the R-family cores need 34–69 m³ and 18–26 t of fissile Pu for 1,000 MWth. That is 25–35× A2's inventory, consistent with the scoping study's 15 m³ for R1 with a hotter, coated tube. The large heat capacity per watt is also why R1 and R3 ride out total loss of cooling for an hour.
 2. **A2's heat flux is extreme.** A pool sized at the 2,100 °C fuel limit runs 13 MW/m² through the tube wall, four times the 3 MW/m² that A2's design page treats as its ceiling. With the wall heat flux capped, A2 grows toward the radiative family's size. Its small heat capacity also gives it the shortest time to the fuel limit when cooling is lost (30 s).
-3. **Aluminium coolant brings a large positive void worth** in fast cores: +5,000 pcm (A2-like) and +12,800 pcm (R1-like, large core). This matches the R1 page's +3,000 pcm order of magnitude in an infinite medium. Voiding must be made physically impossible, or the core flattened to leak more. Lead gives a negative void worth.
+3. **Aluminium coolant brings a large positive void worth** in fast cores: +5,000 pcm (A2-like) and +12,800 pcm (R1-like, large core). This matches the R1 page's +3,000 pcm order of magnitude in an infinite medium. Voiding must be made physically impossible, or the core flattened to leak more. *(Superseded 2026-12-05: OpenMC on finite cores finds every liquid-metal coolant positive, Pb included, about +3,000 pcm; the one-group void worths in this page are unreliable. See the [coolant down-select](coolant-down-select.md).)*
 4. **Circulating fuel loses 45% of its delayed neutrons** at a 1:1 loop-to-core volume (β_eff 270 pcm). Less than one dollar of margin is then left for control.
 
 ## Validation
@@ -125,6 +125,7 @@ Design mode works the way a core is actually sized. First the core is sized so t
 | Simple U–Pu bodies, plain diffusion vs OpenMC (11 slabs, spheres and cylinders) | Diffusion overstates leakage of small fast-metal bodies by up to ~12,000 pcm. Fitted leakage factor 0.94 and extrapolation 3.55 D leave 2,100 pcm rms (3,500 max), which is why `pool.py` anchors k_eff to OpenMC |
 | Core k∞, one-group vs OpenMC (7 cases) | One-group low by 2,000–7,600 pcm (spectrum interpolation between references); conversion ratio within 0.03–0.06 |
 | Finite 1,000 MWth cores, OpenMC on the model's geometry and Pu fraction | k_eff 0.992 (MOX/Na), 1.010 (UN/Pb), 1.022 (A2-like): the critical Pu fraction is good to ~±0.5 point |
+| Coolant void worth, one-group vs OpenMC finite cores (coolant down-select) | **Unreliable**: wrong sign for Pb (−1,790 vs +3,020 pcm) and 2–3× low for Al and Na. Use transport for void worths |
 | Elastic P1 moment, data-derived vs analog tally | Median ratio 0.98 (range 0.8–1.6 on minor nuclides) |
 | Transient vs steady state (slab) | 11.3 vs 11.9 MW at the same body |
 
