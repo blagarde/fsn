@@ -9,6 +9,7 @@
   calphad              fetch CALPHAD databases, record assessed systems, derive SGTE melting points
   miedema              fetch Miedema model parameters (pinned matminer wheel)
   mp [SYSTEM ...]      fetch Materials Project entries for chemical systems (default: config/targets.yaml compat)
+  ceramics             ceramic / liquid-metal reactivity screen (nuc env: pymatgen) -> table ceramic_reaction
   compat               build the liquid-metal / solid compatibility matrix -> docs/data/compatibility-matrix.md
   build                init + livechart + janaf + manual (+ endf unless --no-endf)
   check                compare doc claims with the database -> reports/claims_check.{md,csv}
@@ -77,6 +78,12 @@ def cmd_mp(con, a):
     from .ingest import mp
     systems = a.systems or mp.systems_from_targets(_targets())
     print(f"Materials Project entries: {mp.ingest(con, systems, refresh=a.refresh)} in {len(systems)} systems")
+
+
+def cmd_ceramics(con, a):
+    from . import ceramics
+    c = _targets()["compat"]
+    print(f"ceramic reaction rows: {ceramics.screen(con, c['ceramics'], c['liquids'], c['temperatures_K'])}")
 
 
 def cmd_compat(con, a):
@@ -153,7 +160,7 @@ def main(argv=None):
     p.add_argument("--db", default=str(DEFAULT_DB))
     p.add_argument("--refresh", action="store_true", help="re-download instead of using cached raw files")
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("init", "livechart", "janaf", "manual", "calphad", "check", "status", "miedema", "compat"):
+    for name in ("init", "livechart", "janaf", "manual", "calphad", "check", "status", "miedema", "compat", "ceramics"):
         sub.add_parser(name)
     m = sub.add_parser("mp")
     m.add_argument("systems", nargs="*", help="chemical systems, e.g. Al-U W-Al-N")

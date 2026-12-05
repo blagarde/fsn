@@ -230,3 +230,8 @@ compat:
   temperatures_K: [1500, 2000]
   solids: [W, Re, Mo, Ta, Nb, V, Cr, Ti, Zr, Hf, Y, Fe, Ni, Th]
   liquids: [U, Pu, Al, Pb, Bi, Sn, Ca, Mg, Na, Li]
+  ceramics: [Y2O3, ThO2, CaO, HfO2, ZrO2, MgO, BeO, UO2, Al2O3, SiO2,
+             AlN, ZrN, TiN, HfN, UN, BN, Si3N4,
+             TiB2, ZrB2, HfB2,
+             TiC, ZrC, HfC, NbC, TaC, WC, SiC, UC,
+             CaF2, MgF2, LiF]

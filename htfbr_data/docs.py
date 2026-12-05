@@ -211,10 +211,14 @@ def generate(con: sqlite3.Connection | None = None, check: bool = False) -> list
         if page:
             write(DOCS / "data" / "calphad-coverage.md", page)
 
-        from . import compat
+        from . import ceramics, compat
         page = compat.page(con)
         if page:
             write(DOCS / "data" / "compatibility-matrix.md", page)
+        import yaml as _yaml
+        page = ceramics.page(con, _yaml.safe_load((ROOT / "config" / "targets.yaml").read_text())["compat"])
+        if page:
+            write(DOCS / "data" / "ceramic-compatibility.md", page)
 
     report = ROOT / "reports" / "claims_check.md"
     if report.exists():
