@@ -25,7 +25,7 @@ import neutronics as N
 import props as P
 import thermal as TH
 
-COOLANT_MAT = {"Na": "Na", "Pb": "Pb", "Al": "Al", "He70": "He", "FLiBe": "FLiBe"}
+COOLANT_MAT = {"Na": "Na", "Pb": "Pb", "Al": "Al", "He70": "He", "FLiBe": "FLiBe", "Li7": "Li7", "Ca": "Ca"}
 WALL_MAT = {"W": ("W", 19.0), "Mo": ("Mo", 10.0), "SiC": ("SiC", 3.21), "steel": ("steel", 7.6), "AlN": ("AlN", 3.26)}
 YEAR = 3.15576e7
 

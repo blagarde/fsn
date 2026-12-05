@@ -87,6 +87,8 @@ def element_material(symbol_or_formula: str, rho_gcc: float) -> openmc.Material:
         for nuc, f in M.natural("Si").items():
             m.add_nuclide(nuc, f)
         m.add_nuclide("C12", 1.0)
+    elif symbol_or_formula == "Li7":
+        m.add_nuclide("Li7", 0.9999); m.add_nuclide("Li6", 0.0001)
     elif symbol_or_formula == "BeO":
         m.add_nuclide("Be9", 1.0); m.add_nuclide("O16", 1.0)
     elif symbol_or_formula == "Udep":  # depleted-U blanket / reflector

@@ -37,7 +37,13 @@ def _janaf_cp(formula: str, molar_mass: float):
     sid = _thermo.find_species(con, formula, "cr,l") or _thermo.find_species(con, formula, "l")
     if sid is None:
         return None
-    return lambda T: _thermo.interp(con, sid, "cp", T) / molar_mass
+    def cp(T, _last=[None]):
+        v = _thermo.interp(con, sid, "cp", T)
+        if v is None:  # beyond the condensed-phase table (e.g. above the boiling point): hold the last tabulated value
+            rows = [r for r in _thermo.rows(con, sid) if r["cp"] is not None]
+            v = rows[-1]["cp"] if T > rows[-1]["T_K"] else rows[0]["cp"]
+        return v / molar_mass
+    return cp
 
 
 @lru_cache(None)
@@ -111,6 +117,21 @@ def coolants() -> dict[str, Coolant]:
             mu=lambda T: 3.674e-7 * T**0.7, T_melt=0.0, T_boil=0.0, pressure_Pa=p_bar * 1e5,
             sources={"all": "APPROX KTA 3102.1 helium correlations; ideal gas"})
     out["He70"] = he(70.0)
+    cp, cps = _cp_or("Li", 0.006941, 4200.0)
+    Tb, Tbs = boiling_K("Li", 1615.0)
+    out["Li7"] = Coolant(
+        "lithium-7", "liquid_metal",
+        rho=lambda T: 562.0 - 0.10 * T, cp=cp, k=lambda T: 21.8 + 0.0362 * T,
+        mu=lambda T: math.exp(-4.164 - 0.6374 * math.log(T) + 292.1 / T),
+        T_melt=453.7, T_boil=Tb, pressure_Pa=1e5,
+        sources={"rho,k,mu": "APPROX Ohse (1985) / Shpil'rain-type correlations for liquid lithium, extrapolated", "cp": cps, "T_boil": Tbs})
+    cp, cps = _cp_or("Ca", 0.040078, 870.0)
+    Tb, Tbs = boiling_K("Ca", 1757.0)
+    out["Ca"] = Coolant(
+        "calcium", "liquid_metal",
+        rho=lambda T: 1378.0 - 0.23 * (T - 1115.0), cp=cp, k=lambda T: 40.0, mu=lambda T: 0.8e-3,
+        T_melt=1115.0, T_boil=Tb, pressure_Pa=1e5,
+        sources={"rho,k,mu": "APPROX handbook-range values for liquid calcium (sparse data)", "cp": cps, "T_boil": Tbs})
     out["FLiBe"] = Coolant(
         "FLiBe (2LiF-BeF2)", "salt",
         rho=lambda T: 2413 - 0.488 * T, cp=lambda T: 2386.0, k=lambda T: 1.1,
